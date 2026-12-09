@@ -6,9 +6,15 @@ import Message from "../models/Message.js";
 import { setIO } from "./socketStore.js";
 
 const initializeSocket = (httpServer) => {
+
+  const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+  ].filter(Boolean);
+
   const io = new Server(httpServer, {
     cors: {
-      origin: "http://localhost:5173",
+      origin: allowedOrigins,
       methods: ["GET", "POST"],
       credentials: true
     }
@@ -32,6 +38,7 @@ const initializeSocket = (httpServer) => {
       }
 
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
       const user = await User.findById(decoded.id).select("-password");
 
       if (!user || !user.isActive) {
@@ -40,12 +47,14 @@ const initializeSocket = (httpServer) => {
 
       socket.user = user;
       next();
+
     } catch (error) {
       next(new Error("Invalid or expired socket token"));
     }
   });
 
   io.on("connection", (socket) => {
+
     const userId = socket.user._id.toString();
 
     socket.join(userId);
@@ -107,6 +116,7 @@ const initializeSocket = (httpServer) => {
           message: "Message sent successfully",
           data: populatedMessage
         });
+
       } catch (error) {
         console.error("Private message error:", error);
 
@@ -121,6 +131,7 @@ const initializeSocket = (httpServer) => {
       console.log(`${socket.user.name} disconnected`);
       socket.broadcast.emit("user:offline", { userId });
     });
+
   });
 
   return io;

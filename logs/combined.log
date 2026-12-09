@@ -236,3 +236,11 @@
 {"duration":"2ms","endpoint":"/stats","level":"info","message":"API Request","method":"GET","statusCode":401,"timestamp":"2026-12-09T03:52:09.724Z"}
 {"endpoint":"/api/analytics","level":"warn","message":"Route not found","method":"GET","timestamp":"2026-12-09T03:52:09.734Z"}
 {"duration":"1ms","endpoint":"/api/analytics","level":"info","message":"API Request","method":"GET","statusCode":404,"timestamp":"2026-12-09T03:52:09.735Z"}
+{"duration":"593ms","endpoint":"/register","level":"info","message":"API Request","method":"POST","statusCode":201,"timestamp":"2026-12-09T05:32:09.358Z"}
+{"duration":"560ms","endpoint":"/login","level":"info","message":"API Request","method":"POST","statusCode":200,"timestamp":"2026-12-09T05:32:27.930Z"}
+{"duration":"61ms","endpoint":"/","level":"info","message":"API Request","method":"GET","statusCode":200,"timestamp":"2026-12-09T05:32:28.132Z"}
+{"duration":"80ms","endpoint":"/stats","level":"info","message":"API Request","method":"GET","statusCode":200,"timestamp":"2026-12-09T05:32:28.143Z"}
+{"duration":"23ms","endpoint":"/stats","level":"info","message":"API Request","method":"GET","statusCode":304,"timestamp":"2026-12-09T05:32:28.168Z"}
+{"duration":"8ms","endpoint":"/","level":"info","message":"API Request","method":"GET","statusCode":200,"timestamp":"2026-12-09T05:32:37.333Z"}
+{"duration":"22ms","endpoint":"/stats","level":"info","message":"API Request","method":"GET","statusCode":304,"timestamp":"2026-12-09T05:32:39.276Z"}
+{"duration":"22ms","endpoint":"/stats","level":"info","message":"API Request","method":"GET","statusCode":304,"timestamp":"2026-12-09T05:32:39.304Z"}

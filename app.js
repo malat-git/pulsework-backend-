@@ -22,18 +22,21 @@ import authMiddleware from "./middleware/authMiddleware.js";
 
 const app = express();
 
-// SECURITY MIDDLEWARE
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://pulsework-frontend-tr4p-f4o3z4j99-abc-44aa.vercel.app"
+];
+
 app.use(helmet());
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }));
 
 app.use(express.json());
 app.use(cookieParser());
 
-// GLOBAL API RATE LIMIT
 const globalApiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 200,
@@ -47,7 +50,6 @@ const globalApiLimiter = rateLimit({
 
 app.use("/api", globalApiLimiter);
 
-// WINSTON REQUEST LOGGER
 app.use((req, res, next) => {
     const startTime = Date.now();
 
@@ -63,7 +65,6 @@ app.use((req, res, next) => {
     next();
 });
 
-// HOME ROUTE
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -71,7 +72,6 @@ app.get("/", (req, res) => {
     });
 });
 
-// AUTH ROUTES
 app.use("/api/auth", authRoutes);
 
 app.get("/api/auth/profile", authMiddleware, (req, res) => {
@@ -82,7 +82,6 @@ app.get("/api/auth/profile", authMiddleware, (req, res) => {
     });
 });
 
-// APPLICATION ROUTES
 app.use("/api/users", userRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/dashboard", dashboardRoutes);
@@ -93,7 +92,6 @@ app.use("/api/chat", chatRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/activity", activityRoutes);
 
-// UNKNOWN ROUTE HANDLER
 app.use((req, res) => {
     logger.warn("Route not found", {
         method: req.method,
@@ -106,7 +104,6 @@ app.use((req, res) => {
     });
 });
 
-// CENTRAL ERROR HANDLER
 app.use((error, req, res, next) => {
     logger.error("Server Error", {
         message: error.message,
@@ -126,3 +123,4 @@ app.use((error, req, res, next) => {
 });
 
 export default app;
+

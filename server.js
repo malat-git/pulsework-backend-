@@ -20,7 +20,7 @@ const httpServer = createServer(app);
 
 initializeSocket(httpServer);
 
-const PORT = process.env.PORT || 5000;
+const API = import.meta.env.VITE_API_URL;
 
 httpServer.listen(PORT, () => {
     logger.info(`PulseWorks AI server running on port ${PORT}`);
