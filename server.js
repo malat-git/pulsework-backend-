@@ -1,5 +1,6 @@
 
 
+
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -20,7 +21,7 @@ const httpServer = createServer(app);
 
 initializeSocket(httpServer);
 
-const API = import.meta.env.VITE_API_URL;
+const PORT = process.env.PORT || 5000;
 
 httpServer.listen(PORT, () => {
     logger.info(`PulseWorks AI server running on port ${PORT}`);
