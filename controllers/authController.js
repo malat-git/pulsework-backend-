@@ -1,8 +1,17 @@
 
+
 import User from "../models/User.js";
 import ActivityLog from "../models/ActivityLog.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+
+// COOKIE OPTIONS
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000
+};
 
 // REGISTER USER
 export const registerUser = async (req, res) => {
@@ -118,14 +127,8 @@ export const loginUser = async (req, res) => {
             }
         );
 
-        res.cookie("token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 24 * 60 * 60 * 1000
-        });
+        res.cookie("token", token, cookieOptions);
 
-        // Save successful login activity
         ActivityLog.create({
             user: user._id,
             action: "LOGIN",
@@ -162,13 +165,10 @@ export const loginUser = async (req, res) => {
 // LOGOUT USER
 export const logoutUser = async (req, res) => {
     try {
-        res.clearCookie("token", {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax"
-        });
+        const { maxAge, ...clearOptions } = cookieOptions;
 
-        // Save successful logout activity
+        res.clearCookie("token", clearOptions);
+
         await ActivityLog.create({
             user: req.user._id,
             action: "LOGOUT",
@@ -193,4 +193,3 @@ export const logoutUser = async (req, res) => {
         });
     }
 };
-
